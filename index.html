@@ -1,0 +1,1778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Follow the Moonpreneur blog to find out about the latest education trends, insights, and get tips on how you can make your child future-ready.">
+    <title>Blogs - Moonpreneur</title>
+    
+    <!-- Google Fonts - Poppins -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap">
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-purple: #641777;
+            --primary-blue: #4d5ce6;
+            --primary-orange: #ff6b00;
+            --primary-yellow: #ffc811;
+            --accent-teal: #32c9a8;
+            --text-dark: #111;
+            --text-gray: #666;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', Arial, sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            font-weight: 400;
+            overflow-x: hidden;
+        }
+        
+        /* Top Notification Bar */
+        .top-notification-bar {
+            background: linear-gradient(90deg, #4d5ce6 0%, #6b5ce6 100%);
+            color: #fff;
+            padding: 12px 0;
+            font-size: 14px;
+            position: relative;
+        }
+        
+        .event-badge {
+            background-color: #ff3366;
+            color: #fff;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 11px;
+            text-transform: uppercase;
+            margin-right: 10px;
+            display: inline-block;
+        }
+        
+        .top-notification-bar a {
+            color: #ffc811;
+            text-decoration: underline;
+            font-weight: 600;
+            font-style: italic;
+        }
+        
+        .top-notification-bar a:hover {
+            color: #ffdd55;
+        }
+        
+        .top-contact-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .top-contact-info a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .us-flag {
+            width: 24px;
+            height: 16px;
+            margin-right: 5px;
+        }
+        /* NAV BASE */
+        .nav-menu {
+        list-style: none;
+        display: flex;
+        gap: 15px;
+        align-items: center;
+        margin-bottom: 0;
+        padding-left: 0;
+        flex-wrap: nowrap;
+        }
+
+        .nav-item {
+        position: relative;
+        }
+
+        .nav-item a {
+        text-decoration: none;
+        color: #000;
+        font-weight: 500;
+        font-size: 15px;
+        line-height: 1.15;
+        white-space: nowrap;
+        }
+
+        .nav-menu > .nav-item.dropdown > a::after {
+        content: "\25BE";
+        font-size: 0.55em;
+        margin-left: 6px;
+        vertical-align: middle;
+        }
+
+        .nav-menu > li {
+        font-size: 15px;
+        font-weight: 500;
+        color: #111;
+        white-space: nowrap;
+        }
+
+        /* MAIN DROPDOWN */
+        .dropdown-menu {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        background: linear-gradient(135deg, #5f5bd7, #7a6df0);
+        min-width: 220px;
+        display: none;
+        padding: 0;
+        border-radius: 6px;
+        overflow: hidden;
+        z-index: 999;
+        }
+
+        .dropdown-menu li {
+        list-style: none;
+        }
+
+        .dropdown-menu li a {
+        display: block;
+        padding: 12px 16px;
+        color: white;
+        font-size: 14px;
+        }
+
+        .dropdown-menu li a:hover {
+        background: rgba(255,255,255,0.1);
+        }
+
+        /* SHOW ON HOVER */
+        .nav-item:hover > .dropdown-menu {
+        display: block;
+        }
+
+        /* SUBMENU (RIGHT SIDE) */
+        .dropdown-submenu {
+        position: relative;
+        }
+
+        .submenu {
+        position: absolute;
+        top: 0;
+        left: 100%;
+        background: linear-gradient(135deg, #5f5bd7, #7a6df0);
+        min-width: 220px;
+        display: none;
+        border-radius: 6px;
+        }
+
+        .dropdown-submenu:hover > .submenu {
+        display: block;
+        }
+
+        /* Smooth feel */
+        .dropdown-menu,
+        .submenu {
+        transition: all 0.2s ease;
+        }
+        /* Main Navigation */
+        .main-navbar {
+            background-color: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            padding: 10px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .main-navbar .container-fluid {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-left: 16px;
+            padding-right: 16px;
+        }
+        
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            width: 150px;
+            height: auto;
+            margin-right: 6px;
+            flex-shrink: 0;
+        }
+        
+        .logo-container {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .navbar-nav .nav-link {
+            color: var(--text-dark);
+            font-weight: 400;
+            font-size: 13px;
+            padding: 7px 8px;
+            transition: color 0.3s;
+        }
+
+        .nav-links-group {
+            margin-left: 8px;
+        }
+        
+        .navbar-nav .nav-link:hover {
+            color: var(--primary-blue);
+        }
+        
+        .navbar-nav .dropdown-toggle::after {
+            margin-left: 5px;
+        }
+ 
+
+        /* SHOW LEVEL 3 */
+        .dropdown-submenu:hover > .level-3 {
+        display: block;
+        }
+        .btn-login {
+            background-color: var(--primary-blue);
+            color: #fff;
+            padding: 7px 13px;
+            border-radius: 25px;
+            border: none;
+            font-weight: 500;
+            font-size: 11px;
+            margin-right: 6px;
+            transition: background-color 0.3s;
+        }
+        
+        .btn-login:hover {
+            background-color: #3d4cd6;
+            color: #fff;
+        }
+               /* LEVEL 3 (third column) */
+        .level-3 {
+        position: absolute;
+        top: 0;
+        left: 100%;
+        background: linear-gradient(135deg, #5f5bd7, #7a6df0);
+        min-width: 220px;
+        display: none;
+        border-radius: 6px;
+        }
+        .dropdown-menu,
+            .submenu,
+            .level-3 {
+            padding: 0;
+            }
+
+        .dropdown-menu li,
+        .submenu li,
+        .level-3 li {
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .dropdown-menu li:last-child,
+        .submenu li:last-child,
+        .level-3 li:last-child {
+        border-bottom: none;
+        }
+
+        .btn-trial {
+            background-color: var(--primary-orange);
+            color: #fff;
+            padding: 7px 13px;
+            border-radius: 25px;
+            border: none;
+            font-weight: 500;
+            font-size: 11px;
+            transition: background-color 0.3s;
+        }
+
+        .nav-actions {
+            margin-left: auto;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            white-space: nowrap;
+        }
+        
+        .btn-trial:hover {
+            background-color: #ff5500;
+            color: #fff;
+        }
+        
+        /* Hero Banner */
+        .hero-banner {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+        }
+        
+        .hero-banner img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .featured-section {
+            padding: 60px 0;
+            background-color: #fff;
+        }
+        
+        .section-title {
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 40px;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+        }
+        
+        /* Category Icons */
+        .category-tabs {
+            display: flex;
+            justify-content: flex-start;
+            gap: 30px;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #e0e0e0;
+            flex-wrap: wrap;
+        }
+        
+        .category-item {
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.3s;
+            padding: 10px;
+        }
+        
+        .category-item:hover {
+            transform: translateY(-5px);
+        }
+        
+        .category-item.active {
+            position: relative;
+        }
+        
+        .category-item.active::after {
+            content: '';
+            position: absolute;
+            bottom: -23px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60%;
+            height: 4px;
+            background-color: #4d5ce6;
+        }
+        
+        .category-icon {
+            width: 80px;
+            height: 80px;
+            background-color: #f5f5f5;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 12px;
+            border: 3px solid #e0e0e0;
+            transition: all 0.3s;
+        }
+        
+        .category-item.active .category-icon {
+            border-color: #4d5ce6;
+            background-color: #fff;
+        }
+        
+        .category-icon i {
+            font-size: 36px;
+        }
+        
+        .category-icon img {
+            width: 45px;
+            height: 45px;
+        }
+        
+        .category-label {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+        
+        /* Search and Sidebar */
+        .search-box {
+            position: relative;
+            margin-bottom: 40px;
+        }
+        
+        .search-box input {
+            width: 100%;
+            padding: 15px 50px 15px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 500;
+        }
+        
+        .search-box input:focus {
+            outline: none;
+            border-color: #4d5ce6;
+        }
+        
+        .search-box button {
+            position: absolute;
+            right: 5px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+        }
+        
+        .search-box button i {
+            font-size: 20px;
+            color: #666;
+        }
+        
+        .sidebar-section {
+            margin-bottom: 40px;
+        }
+        
+        .sidebar-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .sidebar-content-box {
+            width: 100%;
+            background-color: #fff;
+            border: 1px solid #e3e3ea;
+            border-radius: 10px;
+            padding: 14px;
+        }
+        
+        .category-dropdown {
+            width: 100%;
+            padding: 13px 16px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 500;
+            background-color: #f8f9fa;
+            cursor: pointer;
+        }
+        
+        .category-dropdown:focus {
+            outline: none;
+            border-color: #4d5ce6;
+        }
+        
+        /* Most Popular */
+        .popular-item {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 0;
+            padding: 12px 0;
+            border-bottom: 1px solid #dfe1e8;
+        }
+        
+        .popular-image {
+            width: 100px;
+            height: 80px;
+            border-radius: 8px;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+        
+        .popular-content h4 {
+            font-size: 15px;
+            font-weight: 600;
+            line-height: 1.4;
+            margin-bottom: 8px;
+        }
+        
+        .popular-content h4 a {
+            color: var(--text-dark);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .popular-content h4 a:hover {
+            color: var(--primary-blue);
+        }
+        
+        .read-more-link {
+            color: var(--primary-blue);
+            font-size: 13px;
+            font-weight: 500;
+            text-decoration: none;
+        }
+
+        .popular-list .popular-item:last-child {
+            border-bottom: none;
+        }
+        
+        .read-more-link:hover {
+            text-decoration: underline;
+        }
+        
+        /* Blog Cards */
+        .blog-card {
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            margin-bottom: 30px;
+            height: 100%;
+        }
+        
+        .blog-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+        }
+        
+        .blog-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+        
+        .blog-card-overlay {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+        }
+        
+        .overlay-badge {
+            background-color: #ff3366;
+            color: #fff;
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 11px;
+            text-transform: uppercase;
+        }
+        
+        .blog-card-content {
+            padding: 25px;
+        }
+        
+        .blog-card-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #000;
+            margin-bottom: 15px;
+            line-height: 1.4;
+            text-transform: uppercase;
+        }
+        
+        .blog-card-text {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        
+        .continue-reading {
+            color: #4d5ce6;
+            font-weight: 500;
+            font-size: 14px;
+            text-decoration: none;
+            font-style: italic;
+            transition: color 0.3s;
+        }
+
+        .robotics-image{
+            padding: 20px 0px;
+            width: 100%;
+            height: 60vh;
+        }
+
+        .ebook-heading {
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            color: #26224d;
+            margin-bottom: 30px;
+        }
+
+        .ebook-list {
+            border-top: 2px solid #8e8e8e;
+        }
+
+        .ebook-item {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            padding: 28px 0;
+            border-bottom: 2px solid #8e8e8e;
+        }
+
+        .ebook-thumb-wrap {
+            width: 155px;
+            flex-shrink: 0;
+            border-radius: 12px;
+            overflow: hidden;
+            background: #281878;
+        }
+
+        .ebook-thumb {
+            width: 100%;
+            height: 95px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .ebook-text {
+            flex: 1;
+        }
+
+        .ebook-title {
+            font-size: 13px;
+            line-height: 1.22;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #060606;
+        }
+
+        .ebook-link {
+            display: inline-block;
+            text-decoration: none;
+            font-size: 16px;
+            color: #4f46a5;
+            font-weight: 500;
+        }
+
+        .ebook-link:hover {
+            text-decoration: underline;
+            color: #3f378d;
+        }
+
+        .whats-new-section {
+            justify-content: end;
+        }
+
+        .whats-new-title {
+            padding: 30px 0px;
+            font-size: 35px;
+            line-height: 1.15;
+            color: #121538;
+            font-weight: 700;
+            margin-bottom: 18px;
+            text-transform: uppercase;
+        }
+
+        .whats-new-card {
+            background: #d7edf5;
+            border-radius: 6px;
+            padding: 22px 26px;
+            text-align: center;
+            margin-bottom: 18px;
+            width: 90%;
+        }
+
+        .whats-new-card h3 {
+            font-size: 24px;
+            line-height: 1.2;
+            color: #1e1e1e;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .whats-new-meta {
+            font-size: 16px;
+            color: #2d2d2d;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        .whats-new-desc {
+            font-size: 15px;
+            color: #3f555f;
+            line-height: 1.65;
+            margin-bottom: 10px;
+        }
+
+        .whats-new-link {
+            text-decoration: none;
+            color: #27a157;
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .whats-new-link:hover {
+            text-decoration: underline;
+            color: #1f8a49;
+        }
+
+        .whats-new-pagination {
+            display: flex;
+            justify-content: center;
+            gap: 80px;
+            margin-top: 18px;
+            padding-top: 12px;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .whats-new-pagination a {
+            text-decoration: none;
+            color: #000;
+            transition: color 0.3s;
+        }
+
+        .whats-new-prev {
+            color: #000;
+        }
+
+        .whats-new-next {
+            color: #0b63f6;
+        }
+
+        .whats-new-pagination a:hover {
+            opacity: 0.8;
+        }
+
+        .moonpreneur-peek-section {
+            background: #ffffff;
+            padding: 30px 0px;
+        }
+
+        .peek-shell {
+            max-width: 1050px;
+            margin: auto;
+            padding: 0 14px;
+        }
+
+        .peek-pagination {
+            display: flex;
+            justify-content: center;
+            gap: 100px;
+            font-size: 33px;
+            font-weight: 600;
+            line-height: 1;
+        }
+
+        .peek-pagination a {
+            text-decoration: none;
+            padding: 30px;
+            font-weight: 300;
+            font-size: 20px;
+        }
+
+        .peek-prev {
+            color: #2c2c2c;
+        }
+
+        .peek-next {
+            color: #0b63f6;
+        }
+
+        .peek-title {
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .peek-section {
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .peek-subtitle {
+            font-size: 24px;
+            color: #4d5ce6;
+            font-weight: 700;
+        }
+
+        .video-wrapper {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%; 
+        }
+
+        .video-wrapper iframe {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 8px;
+        }
+
+        .kits-section{
+            padding: 30px;
+            background-image: url(./images/kits-bg.jpg);
+            width: 100%;
+            height: 100%;
+            align-items: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .kits-main-title{
+            font-weight: 600;
+        }
+        .kits-para{
+            padding: 20px;
+            width: 60%;
+            color: #555;
+            text-align: center;
+            font-size: larger;
+        }
+        .kits-strip {
+            background: linear-gradient(90deg, #d9d4eb 0%, #f0d9e6 100%);
+            padding: 28px 14px 30px;
+            text-align: center;
+        }
+
+        .kits-title {
+            color: #101433;
+            font-size: 52px;
+            line-height: 1.18;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .kits-desc {
+            color: #4b4b4b;
+            font-size: 20px;
+            margin-bottom: 0;
+        }
+
+        .leader-section {
+            background: #fff;
+            padding: 30px;
+        }
+
+        .leader-main-title {
+            color: #0f143d;
+            font-size: 30px;
+            font-weight: 600;
+            line-height: 1.15;
+            margin-bottom: 36px;
+            text-align: center;
+        }
+        .leader-card {
+            border: 5px solid #e6e8ef;
+            background: #fff;
+            height: 100%;
+            width: 80%;
+            margin: 0 auto;
+        }
+        .leader-name-bar {
+            background: #2f218d;
+            color: #fff;
+            text-align: center;
+            font-size: 15px;
+            font-weight: 700;
+            padding: 10px;
+            margin: 8px;
+        }
+        .leader-section .row {
+            margin-left: 0;
+            margin-right: 0;
+            --bs-gutter-x: 10px;
+        }
+
+        .leader-section .col-lg-4,
+        .leader-section .col-md-6 {
+            padding-left: 4px;
+            padding-right: 4px;
+        }
+        .leader-photo {
+            width: calc(100% - 16px);
+            margin: 0 8px;
+            height: 240px;
+            object-fit: cover;
+        }
+
+        .leader-content {
+            padding: 12px 16px;
+            text-align: center;
+        }
+
+        .leader-role {
+            color: #7f7f7f;
+            font-size: 15px;
+            line-height: 1.2;
+            font-weight: 600;
+            margin-bottom: 8px;
+            padding-bottom: 20px;
+        }
+
+        .leader-text {
+            color: #555;
+            font-size: 14px;
+            line-height: 1.5;
+            margin-bottom: 0;
+            font-weight: 500;
+        }
+        .world-section {
+        padding: 50px 0;
+        background-color: #ffffff;
+    }
+
+    .world-title {
+        font-size: 32px;
+        font-weight: 700;
+        margin-bottom: 30px;
+    }
+
+    .world-title .blue {
+        color: #4d5ce6;
+    }
+
+    .world-title .orange {
+        color: #ff6b00;
+    }
+
+    .world-map img {
+        width: 100%;
+        max-width: 1000px;
+        height: auto;
+    }
+
+    .clients-section {
+    padding: 60px 0;
+    background: linear-gradient(90deg, #d9d4eb 0%, #f0d9e6 100%);
+    overflow: hidden;
+}
+
+.clients-title {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 40px;
+}
+
+.clients-slider {
+    overflow: hidden;
+    width: 100%;
+}
+
+.clients-track {
+    display: flex;
+    gap: 40px;
+    width: max-content;
+
+    animation: scrollClients 20s linear infinite;
+}
+
+.client-item {
+    width: 140px;
+    height: 140px;
+    background: #fff;
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+}
+
+.client-item img {
+    width: 70%;
+    height: auto;
+}
+
+.footer {
+    background-color: #06052d;
+    color: #fff;
+    padding: 60px 0 30px;
+}
+
+.footer-title {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.footer-links {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-links li {
+    font-size: 14px;
+    margin-bottom: 10px;
+    color: #d0d0d0;
+    cursor: pointer;
+}
+
+.footer-links li:hover {
+    color: #fff;
+}
+
+.footer-subscribe {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.footer-subscribe input {
+    flex: 1;
+    padding: 10px 15px;
+    border-radius: 20px;
+    border: none;
+    outline: none;
+}
+
+.footer-subscribe button {
+    background: #ffb400;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    color: #000;
+    font-weight: 600;
+}
+
+.follow-text {
+    margin-top: 15px;
+    margin-bottom: 10px;
+}
+
+.social-icons {
+    display: flex;
+    gap: 10px;
+}
+
+.social-icons i {
+    background: #ffb400;
+    color: #000;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.footer-bottom {
+    margin-top: 40px;
+    font-size: 14px;
+    color: #ccc;
+}
+
+@keyframes scrollClients {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
+}
+        
+        .continue-reading:hover {
+            color: #3d4cd6;
+            text-decoration: none;
+        }
+        
+        @media (max-width: 991px) {
+        }
+        
+        @media (max-width: 768px) {
+            .section-title {
+                font-size: 28px;
+            }
+            
+            .category-tabs {
+                justify-content: center;
+            }
+            
+            .top-notification-bar {
+                font-size: 12px;
+                text-align: center;
+            }
+            
+            .top-contact-info {
+                flex-direction: column;
+                gap: 5px;
+            }
+
+            .ebook-heading {
+                font-size: 26px;
+            }
+
+            .ebook-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 18px;
+            }
+
+            .ebook-thumb-wrap {
+                width: 100%;
+            }
+
+            .ebook-thumb {
+                height: 180px;
+            }
+
+            .ebook-title {
+                font-size: 24px;
+            }
+
+            .ebook-link {
+                font-size: 20px;
+            }
+
+            .whats-new-title {
+                font-size: 30px;
+            }
+
+            .whats-new-card {
+                padding: 18px 16px;
+            }
+
+            .whats-new-card h3 {
+                font-size: 24px;
+            }
+
+            .whats-new-meta {
+                font-size: 14px;
+            }
+
+            .whats-new-desc {
+                font-size: 15px;
+            }
+
+            .whats-new-link {
+                font-size: 19px;
+            }
+
+            .peek-pagination {
+                font-size: 20px;
+                gap: 34px;
+                margin-bottom: 42px;
+            }
+
+            .peek-main-title {
+                font-size: 36px;
+                margin-bottom: 18px;
+            }
+
+            .peek-subtitle {
+                font-size: 28px;
+            }
+
+            .peek-videos {
+                grid-template-columns: 1fr;
+                margin-bottom: 44px;
+            }
+
+            .kits-title {
+                font-size: 32px;
+            }
+
+            .kits-desc {
+                font-size: 16px;
+            }
+            .world-section {
+            padding: 50px 0;
+            background-color: #f7f7fb;
+        }
+
+        }
+    </style>
+</head>
+<body>
+    
+
+    <nav class="navbar navbar-expand-lg main-navbar">
+        <div class="container-fluid">
+            <img class="navbar-brand" src="./images/website-logo.png" href="https://moonpreneur.com/">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="nav-menu">
+
+            <li class="nav-item dropdown">
+            <a href="#">STEM Programs</a>
+
+            <ul class="dropdown-menu">
+
+                <!-- Innovator -->
+                <li class="dropdown-submenu">
+                <a href="#">Innovator Program</a>
+                <ul class="submenu">
+                    <li><a href="#">Robotics</a></li>
+                </ul>
+                </li>
+
+                <!-- Advanced -->
+                <li class="dropdown-submenu">
+                <a href="#">Advanced Programs</a>
+                <ul class="submenu">
+
+                    <li><a href="#">Advanced Robotics</a></li>
+
+                    <!-- LEVEL 3 -->
+                    <li class="dropdown-submenu">
+                    <a href="#">Advanced Math ▸</a>
+                    <ul class="submenu level-3">
+                        <li><a href="#">STEM Debate</a></li>
+                        <li><a href="#">Game Development</a></li>
+                    </ul>
+                    </li>
+
+                </ul>
+                </li>
+
+            </ul>
+            </li>
+
+
+                    <!-- Leadership -->
+                    <li class="nav-item dropdown">
+                        <a href="#">Leadership Programs</a>
+                        <ul class="dropdown-menu">
+                        <li><a href="#">STEM Debate</a></li>
+                        <li><a href="#">Financial Literacy</a></li>
+                        <li><a href="#">College Counselor Program</a></li>
+                        <li><a href="#">STEM Ambassador</a></li>
+                        </ul>
+                    </li>
+                    <li>MoonBattle</li>
+
+                    <!-- Student Showcase -->
+                    <li class="nav-item dropdown">
+                        <a href="#">Student Showcase</a>
+                        <ul class="dropdown-menu">
+                        <li><a href="#">Show & Tell</a></li>
+                        <li><a href="#">Portfolio</a></li>
+                        <li><a href="#">Podcast</a></li>
+                        <li><a href="#">Panel Discussion</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">Game Zone</li>
+
+                    <!-- Best Schools -->
+                    <li class="nav-item dropdown">
+                        <a href="#">Best Schools</a>
+                        <ul class="dropdown-menu">
+                        <li><a href="#">Elementary School</a></li>
+                        <li><a href="#">Middle School</a></li>
+                        <li><a href="#">High School</a></li>
+                        <li><a href="#">After School</a></li>
+                        </ul>
+                    </li>
+
+<li>Pricing</li>
+                    <!-- Resources -->
+                    <li class="nav-item dropdown">
+                        <a href="#">Resources</a>
+                        <ul class="dropdown-menu">
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">ELDP</a></li>
+                        <li><a href="#">Affiliate Program</a></li>
+                        <li><a href="#">Future of Work</a></li>
+                        <li><a href="#">Student Partner</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">MoonStore</a></li>
+                        <li><a href="#">MoonBattle Conference 2024</a></li>
+                        <li><a href="#">Blogs</a></li>
+                        </ul>
+                    </li>
+
+                    </ul>
+                <div class="nav-actions mt-3 mt-lg-0">
+                    <button class="btn btn-login">Login</button>
+                    <button class="btn btn-trial">Book a Free Trial</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero-banner">
+            <img src="./images/blog-banner.jpg" alt="banner-img">
+    </section>
+    
+    <section class="featured-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8">
+                    <h2 class="section-title">FEATURED ARTICLES</h2>
+                    
+                    <!-- Category Tabs -->
+                    <div class="category-tabs">
+                        <div class="category-item active">
+                                <img src="./images/robotics.webp" alt="robotics"></img>
+                            <div class="category-label">ROBOTICS</div>
+                        </div>
+                        <div class="category-item">
+                            <img src="./images/ai.webp" alt="ai">
+                            <div class="category-label">AI</div>
+                        </div>
+                        <div class="category-item">
+                            <img src="./images/education.webp" alt="education">
+                            <div class="category-label">Education</div>
+                        </div>
+                        <div class="category-item">
+                            <img src="./images/parenting.webp" alt="parenting">
+                            <div class="category-label">Parenting</div>
+                        </div>
+                        <div class="category-item">
+                            <img src="./images/coding.webp" alt="coding">
+                            <div class="category-label">Coding</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Blog Cards -->
+                    <div class="row">
+                        <div class="col-md-4 mb-4">
+                            <div class="blog-card">
+                                <div style="position: relative;">
+                                    <img src="./images/featured-article-1.webp" alt="Child learning robotics">
+                                </div>
+                                <div class="blog-card-content">
+                                    <h3 class="blog-card-title">TOP 5 REASONS WHY EVERY CHILD SHOULD LEARN ROBOTICS</h3>
+                                    <p class="blog-card-text">Children as young as 4 years old can build and program simple robotics projects, according ...</p>
+                                    <a href="#" class="continue-reading">Continue Reading</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-4">
+                            <div class="blog-card">
+                                <img src="./images/featured-article-2.png" alt="Student thinking">
+                                <div class="blog-card-content">
+                                    <h3 class="blog-card-title">WHAT IS THE RIGHT AGE TO INTRODUCE ROBOTICS TO KIDS?</h3>
+                                    <p class="blog-card-text">Education is no more restricted to the pages of books and computer screens ...</p>
+                                    <a href="#" class="continue-reading">Continue Reading</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-4">
+                            <div class="blog-card">
+                                <div style="position: relative;">
+                                    <img src="./images/featured-article-3.webp" alt="Robotics projects">
+                                </div>
+                                <div class="blog-card-content">
+                                    <h3 class="blog-card-title">TOP 10 ROBOTICS PROJECT IDEAS FOR KIDS IN 2023</h3>
+                                    <p class="blog-card-text">Have you seen toddlers playing with Lego toys, Playdough, clay, etc.? They experiment a lot ...</p>
+                                    <a href="#" class="continue-reading">Continue Reading</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <section class="whats-new-section">
+                        <h2 class="whats-new-title">WHAT'S NEW?</h2>
+
+                        <article class="whats-new-card">
+                            <h3>Best Elementary Schools in Rhode Island 2026 | Rankings &amp; Reviews</h3>
+                            <div class="whats-new-meta">Sakshi | March 20, 2026</div>
+                            <p class="whats-new-desc">Elementary education lays the foundation for a child's lifelong learning journey. In Rhode Island, schools are known for their community-driven environments, strong academic programs, and focus on student development.</p>
+                            <a href="#" class="whats-new-link">Read More »</a>
+                        </article>
+
+                        <article class="whats-new-card">
+                            <h3>Best High Schools in Montana (2026 List)</h3>
+                            <div class="whats-new-meta">Sakshi | March 19, 2026</div>
+                            <p class="whats-new-desc">High school is a critical stage where students prepare for college, careers, and future opportunities. Montana offers a mix of top-performing public schools and supportive learning communities.</p>
+                            <a href="#" class="whats-new-link">Read More »</a>
+                        </article>
+                        <article class="whats-new-card">
+                            <h3>Best Middle Schools in Montana (2026 List)</h3>
+                            <div class="whats-new-meta">Sakshi | March 19, 2026</div>
+                            <p class="whats-new-desc">Middle school plays a vital role in shaping a student’s academic path and personal development. In Montana, middle schools are known for their supportive environments, smaller class sizes, and strong community involvement. Many schools combine academic learning with outdoor experiences and practical activities that help students build confidence and real-world.</p>
+                            <a href="#" class="whats-new-link">Read More »</a>
+                        </article>
+                        <article class="whats-new-card">
+                            <h3>Best Elementary Schools in Montana 2026 | Rankings & Reviews</h3>
+                            <div class="whats-new-meta">Sakshi | March 19, 2026</div>
+                            <p class="whats-new-desc">Elementary school is the foundation of a child’s academic journey. In Montana, many schools focus on creating nurturing environments where students feel supported while developing strong academic and social skills. Communities across the state value education, which is reflected in the quality of elementary schools available to families. The best</p>
+                            <a href="#" class="whats-new-link">Read More »</a>
+                        </article>
+
+                        <div class="peek-pagination">
+                            <a href="#" class="peek-prev">« Previous</a>
+                            <a href="#" class="peek-next">Next »</a>
+                        </div>
+                    </section>
+                </div>
+                
+                <!-- Sidebar -->
+                <div class="col-lg-4">
+                    <!-- Search Box -->
+                    <div class="search-box">
+                        <input type="text" placeholder="SEARCH...">
+                        <button><i class="fas fa-search"></i></button>
+                    </div>
+                    
+                    <!-- Category Dropdown -->
+                    <div class="sidebar-section">
+                        <h3 class="sidebar-title">Explore by Category</h3>
+                        <div class="sidebar-content-box">
+                            <select class="category-dropdown">
+                                <option>SELECT CATEGORY</option>
+                                <option>ADVANCE MATH</option>
+                                <option>AFFILIATE</option>
+                                <option>AI</option>
+                                <option>APP DEVELOPMENT</option>
+                                <option>CODING</option>
+                                <option>CREATIVITY</option>
+                                <option>DIGITAL</option>
+                                <option>EDUCATION</option>
+                                <option>ENTREPRENEURSHIP</option>
+                                <option>EXPERT OPINION</option>
+                                <option>EXPLORE FUTURE TECH</option>
+                                <option>GAME DEVELOPMENT</option>
+                                <option>GAMING</option>
+                                <option>HOME AUTOMATION</option>
+                                <option>INFOGRAPHICS</option>
+                                <option>INNOVATOR PROGRAM</option>
+                                <option>LEARNING KIT</option>
+                                <option>LEGO KIT</option>
+                                <option>MACHINE LEARNING</option>
+                                <option>MATH</option>
+                                <option>MINECRAFT</option>
+                                <option>MOONBATTLE</option>
+                                <option>MOONCAMP</option>
+                                <option>MOONFUNDED</option>
+                                <option>MOONPRENEUR</option>
+                                <option>MOONPRENEUR NEWSROOM</option>
+                                <option>PARENTING</option>
+                                <option>PRESS RELEASE</option>
+                                <option>ROBLOX</option>
+                                <option>ROBOTICS</option>
+                                <option>SAT EXAM</option>
+                                <option>SAT MATH</option>
+                                <option>SCRATCH</option>
+                                <option>STEM</option>
+                                <option>SUMMER CAMP</option>
+                                <option>TECHNOLOGY</option>
+                                <option>THINGS TO DO</option>
+                                <option>UNCATEGORIZED</option>
+                                <option>VIDEO</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <!-- Most Popular -->
+                    <div class="sidebar-section">
+                        <h3 class="sidebar-title">MOST POPULAR</h3>
+                        <div class="sidebar-content-box popular-list">
+                            <div class="popular-item">
+                                <img src="./images/featured-article-3.webp" alt="AI Development" class="popular-image">
+                                <div class="popular-content">
+                                    <h4><a href="#">10 Latest Developments in Artificial Intelligence</a></h4>
+                                    <a href="#" class="read-more-link">Read More »</a>
+                                </div>
+                            </div>
+                            <div class="popular-item">
+                                <img src="./images/ivy-league.webp" alt="Ivy League school guide" class="popular-image">
+                                <div class="popular-content">
+                                    <h4><a href="#">How To Get Into The Ivy League School [2025 Guide]</a></h4>
+                                    <a href="#" class="read-more-link">Read More »</a>
+                                </div>
+                            </div>
+                            <div class="popular-item">
+                                <img src="./images/laptop.webp" alt="Best laptops for online classes" class="popular-image">
+                                <div class="popular-content">
+                                    <h4><a href="#">Best Laptops for Online Classes in 2026</a></h4>
+                                    <a href="#" class="read-more-link">Read More »</a>
+                                </div>
+                            </div>
+                            <div class="popular-item">
+                                <img src="./images/featured-article-1.webp" alt="Prevent gaming addiction in young children" class="popular-image">
+                                <div class="popular-content">
+                                    <h4><a href="#">Tips to Prevent Gaming Addiction In Young Children in 2026</a></h4>
+                                    <a href="#" class="read-more-link">Read More »</a>
+                                </div>
+                            </div>
+                            <div class="popular-item">
+                                <img src="./images/featured-article-2.png" alt="Best education blogs" class="popular-image">
+                                <div class="popular-content">
+                                    <h4><a href="#">10 Best Education Blogs You Should Read</a></h4>
+                                    <a href="#" class="read-more-link">Read More »</a>
+                                </div>
+                            </div>
+                        </div>
+                            <div>
+                                <img class="robotics-image" src="./images/robotics-poster.webp" alt="poster">
+                            </div>
+                    </div>
+                    <h4 class="ebook-heading">FREE EBOOK AND STORYBOOK</h4>
+                    <div class="ebook-list">
+                        <article class="ebook-item">
+                            <div class="ebook-thumb-wrap">
+                                <img class="ebook-thumb" src="./images/ebook1.png" alt="Treasure Hunt robotics workbook cover">
+                            </div>
+                            <div class="ebook-text">
+                                <h5 class="ebook-title">Download "Treasure Hunt" - A Robotics Workbook for Kids (8-15 YEARS)</h5>
+                                <a href="#" class="ebook-link">Download Now</a>
+                            </div>
+                        </article>
+
+                        <article class="ebook-item">
+                            <div class="ebook-thumb-wrap">
+                                <img class="ebook-thumb" src="./images/ebook2.png" alt="Robotics ebook and 3-part video series">
+                            </div>
+                            <div class="ebook-text">
+                                <h5 class="ebook-title">Robotics Ebook And 3-Part Video Series</h5>
+                                <a href="#" class="ebook-link">Download Now</a>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<section class="peek-section container">
+
+  <h2 class="peek-title text-center mb-5">A Peek Into Moonpreneur</h2>
+  <h3 class="peek-subtitle">Tech Program Showcase</h3>
+
+  <div class="row mt-4">
+    
+    <div class="col-md-6 mb-5">
+      <div class="video-wrapper">
+        <iframe 
+          src="https://www.youtube.com/embed/t0IWWtomKyc"
+          frameborder="0"
+          allowfullscreen>
+        </iframe>
+      </div>
+    </div>
+
+    <div class="col-md-6 mb-3">
+      <div class="video-wrapper">
+        <iframe 
+          src="https://www.youtube.com/embed/3aBAikj2uxU"
+          frameborder="0"
+          allowfullscreen>
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="kits-section">
+        <h3 class="kits-main-title">Experiential Learning Kits from Moonpreneur</h3>
+        <p class="kits-para">Moonpreneur Innovation Lab creates unique learning kits for hands-on
+learning for children. These kits are also a part of our curriculum</p>
+<div class="row mt-5">
+    <div class="col-md-3 col-6 mb-4">
+        <img src="./images/kits1.png" class="img-fluid kits-img">
+        <p class="kit-label">Moonpreneur Board Game</p>
+      </div>
+
+      <div class="col-md-3 col-6 mb-4">
+        <img src="./images/kits2.png" class="img-fluid kits-img">
+        <p class="kit-label">Traffic Light Kit</p>
+      </div>
+
+      <div class="col-md-3 col-6 mb-4">
+        <img src="./images/kits3.png" class="img-fluid kits-img">
+        <p class="kit-label">Embedded Learner UNO Kit V2</p>
+      </div>
+
+      <div class="col-md-3 col-6 mb-4">
+        <img src="./images/kits4.png" class="img-fluid kits-img">
+        <p class="kit-label">Product Development Prototyping Kit</p>
+      </div>
+</div>
+</section>
+
+<section class="leader-section">
+    <div class="container">
+        <h3 class="leader-main-title">Meet our Leadership</h3>
+
+        <div class="row g-1">
+            <div class="col-lg-4 col-md-6">
+                <article class="leader-card">
+                    <div class="leader-name-bar">ALOK JAIN</div>
+                    <img src="./images/leader1.webp" alt="Alok Jain" class="leader-photo">
+                    <div class="leader-content">
+                        <h4 class="leader-role">CEO,<br>Co-founder</h4>
+                        <p class="leader-text">Alok has four companies on his list of accolades. His latest venture Moonpreneur Inc. aims to guide children to gain knowledge in technology and entrepreneurship and prepare them for the future of work.</p>
+                    </div>
+                </article>
+            </div>
+
+            <div class="col-lg-4 col-md-6 text-center align-items-center">
+                <article class="leader-card">
+                    <div class="leader-name-bar">VISHAL MALHOTRA</div>
+                    <img src="./images/leader2.webp" alt="Vishal Malhotra" class="leader-photo">
+                    <div class="leader-content">
+                        <h4 class="leader-role">COO/CTO,<br>Co-founder</h4>
+                        <p class="leader-text">Vishal has been leading EQ2 as CTO in the past. His acumen as a technical expert and experience in children's education is a major contributor in creating an interactive and educational EdTech platform for children at Moonpreneur.</p>
+                    </div>
+                </article>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <article class="leader-card">
+                    <div class="leader-name-bar">VIKAS SHUKLA</div>
+                    <img src="./images/leader3.webp" alt="Vikas Shukla" class="leader-photo">
+                    <div class="leader-content">
+                        <h4 class="leader-role">Chief Innovation Officer,<br>Co-founder</h4>
+                        <p class="leader-text">Vikas is one of the most innovative minds when it comes to technology. His innovations in the field of hardware and software have led to several successful learning products for students. These tool kits are a part of the curriculum at Moonpreneur.</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="world-section">
+  <div class="container text-center">
+    
+    <h2 class="world-title">
+      Our <span class="blue">Students</span> and Our 
+      <span class="orange">Teachers</span>
+    </h2>
+
+    <div class="world-map">
+      <img src="./images/world-map.png" alt="world map">
+    </div>
+
+  </div>
+</section>
+<section class="clients-section">
+  <div class="container text-center">
+    
+    <h2 class="clients-title">Clients and Partners</h2>
+
+    <div class="clients-slider">
+      <div class="clients-track">
+
+        <div class="client-item"><img src="./images/logo1.png"></div>
+        <div class="client-item"><img src="./images/logo2.png"></div>
+        <div class="client-item"><img src="./images/logo3.png"></div>
+        <div class="client-item"><img src="./images/logo4.png"></div>
+        <div class="client-item"><img src="./images/logo5.png"></div>
+        <div class="client-item"><img src="./images/logo6.png"></div>
+        <div class="client-item"><img src="./images/logo7.png"></div>
+        <div class="client-item"><img src="./images/logo8.png"></div>
+        <div class="client-item"><img src="./images/logo9.png"></div>
+
+        <div class="client-item"><img src="./images/logo1.png"></div>
+        <div class="client-item"><img src="./images/logo2.png"></div>
+        <div class="client-item"><img src="./images/logo3.png"></div>
+        <div class="client-item"><img src="./images/logo4.png"></div>
+        <div class="client-item"><img src="./images/logo5.png"></div>
+        <div class="client-item"><img src="./images/logo6.png"></div>
+        <div class="client-item"><img src="./images/logo7.png"></div>
+        <div class="client-item"><img src="./images/logo8.png"></div>
+        <div class="client-item"><img src="./images/logo9.png"></div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="row">
+
+      <!-- Column 1 -->
+      <div class="col-md-3">
+        <h5 class="footer-title">Moonpreneur</h5>
+        <ul class="footer-links">
+          <li>Innovator Program</li>
+          <li>Why Us</li>
+          <li>What We Offer</li>
+          <li>Success Stories</li>
+        </ul>
+      </div>
+
+      <!-- Column 2 -->
+      <div class="col-md-3">
+        <h5 class="footer-title">Quick Links</h5>
+        <ul class="footer-links">
+          <li>ELDP</li>
+          <li>MoonBattle</li>
+          <li>Moonfunded</li>
+          <li>MoonStore</li>
+          <li>Innovator Program</li>
+          <li>Affiliate Login</li>
+        </ul>
+      </div>
+
+      <!-- Column 3 -->
+      <div class="col-md-3">
+        <h5 class="footer-title">Resources</h5>
+        <ul class="footer-links">
+          <li>Blogs</li>
+          <li>Our Teachings</li>
+          <li>Success Stories</li>
+          <li>Career Quiz</li>
+          <li>FAQs</li>
+          <li>Careers</li>
+          <li>Events</li>
+        </ul>
+      </div>
+
+      <!-- Column 4 -->
+      <div class="col-md-3">
+        <h5 class="footer-title">Subscribe to our newsletter</h5>
+
+        <div class="footer-subscribe">
+          <input type="email" placeholder="Enter your email">
+          <button>Subscribe</button>
+        </div>
+
+        <h6 class="follow-text">Follow us on</h6>
+
+        <div class="social-icons">
+          <i class="fab fa-facebook-f"></i>
+          <i class="fab fa-linkedin-in"></i>
+          <i class="fab fa-instagram"></i>
+          <i class="fab fa-youtube"></i>
+          <i class="fab fa-twitter"></i>
+          <i class="fab fa-pinterest"></i>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Bottom -->
+    <div class="footer-bottom text-center">
+      <p>© 2022 Copyright, Moonshot Junior Inc.</p>
+      <p>691 S Milpitas Blvd, STE 217 Milpitas CA 95035, USA</p>
+    </div>
+  </div>
+</footer>
+    
+    <!-- Bootstrap JS and jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom jQuery -->
+    <script>
+        $(document).ready(function() {
+            // Category tab switching
+            $('.category-item').on('click', function() {
+                $('.category-item').removeClass('active');
+                $(this).addClass('active');
+            });
+            
+            // Smooth scroll
+            $('a[href^="#"]').on('click', function(event) {
+                var target = $(this.getAttribute('href'));
+                if(target.length) {
+                    event.preventDefault();
+                    $('html, body').stop().animate({
+                        scrollTop: target.offset().top - 100
+                    }, 800);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
